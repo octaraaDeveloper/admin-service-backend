@@ -1,0 +1,261 @@
+{
+  "info": {
+    "_postman_id": "admin-service-collection-001",
+    "name": "Octaraa Admin Service",
+    "description": "Postman collection for admin backend APIs and health checks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "jwtToken",
+      "value": "",
+      "type": "string",
+      "description": "JWT token returned by the Admin Login API. Use: Bearer {{jwtToken}} in Authorization header."
+    }
+  ],
+  "item": [
+    {
+      "name": "Ping",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "description": "Health check for the application. No auth required. Use to verify the app is live and DB connectivity is healthy.",
+        "url": {
+          "raw": "{{baseUrl}}/api/ping/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "ping",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "JSON payload format for request body"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"full_name\": \"Jane Admin\",   // Full name of the admin being created\n  \"email_id\": \"jane.admin@example.com\",  // Email used for login and OTP flows\n  \"mobile_number\": \"9876543210\",  // Admin mobile number\n  \"password\": \"Test@1234\"  // Plain-text password; backend encrypts it before storing\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/create/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "create",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "JSON payload format for request body"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email_id\": \"jane.admin@example.com\",  // Login email\n  \"password\": \"Test@1234\"  // Password for the admin account\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/login/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Forgot Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "JSON payload format for request body"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email_id\": \"jane.admin@example.com\"  // Email to receive OTP for password reset\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/forgot-password/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "forgot-password",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "JSON payload format for request body"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"otp_id\": 1,  // OTP record ID returned by Forgot Password\n  \"otp\": \"111111\"  // Dummy OTP currently sent by the backend\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/verify-otp/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "verify-otp",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reset Password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "JSON payload format for request body"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}",
+            "description": "JWT token returned by Admin Login or Reset Password. This must be sent for protected API access."
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"otp_id\": 1,  // ID received from Forgot Password flow\n  \"password\": \"NewPassword@123\"  // New password to save after OTP verification\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/reset-password/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "reset-password",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Dashboard Overall",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}",
+            "description": "JWT token returned by Admin Login. Required for authenticated access."
+          }
+        ],
+        "description": "Protected dashboard API. Requires a valid JWT token generated via Admin Login.",
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/dashboard/overall/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "dashboard",
+            "overall",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get AUM Trend",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwtToken}}",
+            "description": "JWT token returned by Admin Login. Required for authenticated access."
+          }
+        ],
+        "description": "Protected dashboard API. Requires a valid JWT token generated via Admin Login.",
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/dashboard/aum-trend/?filter=All",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "query": [
+            {
+              "key": "filter",
+              "value": "All",
+              "description": "Optional filter value: All, mutual_funds, fixed_deposit"
+            }
+          ],
+          "path": [
+            "api",
+            "admin",
+            "dashboard",
+            "aum-trend",
+            ""
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
